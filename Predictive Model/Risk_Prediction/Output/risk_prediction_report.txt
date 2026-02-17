@@ -1,0 +1,91 @@
+================================================================================
+EARLY ACADEMIC RISK PREDICTION MODEL - PUBLICATION QUALITY
+================================================================================
+
+Analysis Date: February 16, 2026
+
+DATASET SUMMARY
+--------------------------------------------------------------------------------
+Total students analyzed: 983
+At-risk students (bottom 10%): 95 (9.7%)
+Risk threshold: Med 1 Average <= 72.69%
+Predictors used: 9
+
+MODEL PERFORMANCE
+--------------------------------------------------------------------------------
+ROC AUC: 0.7769
+Cross-validated AUC: 0.7564 +/- 0.0550
+Average Precision: 0.3005
+Brier Score: 0.0776
+
+INTERPRETATION:
+- AUC 0.70-0.80: Good discrimination between at-risk and not-at-risk students
+- Average Precision > baseline: Model adds value over random selection
+- Brier Score closer to 0: Well-calibrated probabilities
+
+OPTIMAL THRESHOLD SELECTION (YOUDEN'S J STATISTIC)
+--------------------------------------------------------------------------------
+Youden's J = Sensitivity + Specificity - 1
+           = 0.8000 + 0.6216 - 1
+           = 0.4216
+
+Optimal threshold: 0.0793
+Students flagged: 412 (41.9%)
+Sensitivity:      80.00%
+Specificity:      62.16%
+Precision:        18.45%
+F1 Score:         29.98%
+
+INTERPRETATION OF SENSITIVITY
+--------------------------------------------------------------------------------
+Sensitivity is acceptable (80.00%)
+Model can identify a substantial portion of at-risk students
+
+MODEL COMPARISON: LOGISTIC REGRESSION VS RANDOM FOREST
+--------------------------------------------------------------------------------
+Logistic Regression AUC: 0.7564 +/- 0.0550
+Random Forest AUC:       0.7590 +/- 0.0459
+Difference:              0.0026
+
+CONCLUSION:
+- Minimal performance difference suggests predictors have LINEAR relationships
+- Logistic regression is APPROPRIATE and PREFERRED for this task
+- Benefits: More interpretable, stable, explainable to stakeholders
+
+TOP PREDICTORS OF ACADEMIC RISK
+--------------------------------------------------------------------------------
+Supplemental (20)              OR = 1.18  (Increases risk)
+MMI (40)                       OR = 0.95  (Decreases risk)
+CASPer                         OR = 0.92  (Decreases risk)
+Dal GPA (15)                   OR = 0.90  (Decreases risk)
+GPA                            OR = 0.90  (Decreases risk)
+
+RECOMMENDATIONS FOR IMPLEMENTATION
+--------------------------------------------------------------------------------
+1. Use optimal threshold: 0.0793
+2. Flag 412 students per cohort for early intervention
+3. Precision of 18.45% means intervention is justified
+4. Offer proactive academic support, study skills workshops, tutoring
+5. Monitor flagged students closely during first semester
+6. Use logistic regression for transparency and stakeholder buy-in
+
+LIMITATIONS
+--------------------------------------------------------------------------------
+1. Admission variables have limited predictive power for academic struggles
+2. Many factors affecting performance are not captured in admission data
+3. Model is best used as a screening tool, not definitive classification
+4. Requires ongoing validation as cohorts and curriculum evolve
+5. Should be combined with other student support systems
+
+TECHNICAL DETAILS
+--------------------------------------------------------------------------------
+Algorithm: Logistic Regression with L2 regularization
+Cross-validation: 5-fold stratified
+Predictors standardized: Yes (z-scores)
+Class imbalance handled: Threshold optimization (Youden's J)
+Calibration assessed: Yes (calibration curve and Brier score)
+Model comparison: Random Forest (n=100 trees, max_depth=5)
+
+================================================================================
+END OF REPORT
+================================================================================
